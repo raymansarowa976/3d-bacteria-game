@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive 3D Sphere with Bacteria Game</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background-color: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    canvas {
+      display: block;
+      background-color: #000;
+    }
+    #instructions {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      color: white;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      padding: 10px;
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 5px;
+    }
+    #controls {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      color: white;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      padding: 10px;
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 5px;
+    }
+    #status {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      color: white;
+      font-family: Arial, sans-serif;
+      font-size: 18px;
+      padding: 10px;
+      background: rgba(0, 0, 0, 0.7);
+      border-radius: 5px;
+    }
+    button {
+      margin: 5px;
+      padding: 8px 12px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body onload="main()">
+  <canvas id="webgl" width="800" height="600">
+    Please use a browser that supports "canvas"
+  </canvas>
+
+  <div id="instructions">
+    <h3>Assignment 3 & 4: Interactive 3D Sphere with Bacteria Game</h3>
+    <p><strong>Assignment 3 Features:</strong></p>
+    <ul>
+      <li>3D sphere with dots on the surface for visual depth</li>
+      <li>Interactive rotation: Click and drag to rotate the sphere</li>
+    </ul>
+    <p><strong>Assignment 4 Features:</strong></p>
+    <ul>
+      <li>Click on bacteria to destroy them before they grow too large</li>
+      <li>Game over if bacteria grow too large or if two bacteria collide</li>
+      <li>Press 'R' to restart the game</li>
+    </ul>
+  </div>
+
+  <div id="controls">
+    <button onclick="startGame()">Start Game</button>
+    <button onclick="location.reload()">Reset</button>
+  </div>
+
+  <div id="status"></div>
+
+  <script src="lib/webgl-utils.js"></script>
+  <script src="lib/webgl-debug.js"></script>
+  <script src="lib/cuon-utils.js"></script>
+  <script src="lib/cuon-matrix.js"></script>
+
+  <script src="ColoredCube.js"></script>
+</body>
+</html>
